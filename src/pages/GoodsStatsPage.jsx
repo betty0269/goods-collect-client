@@ -4,28 +4,28 @@ import { goodsAPI } from '../services/api';
 
 // 통계 그래프에 사용할 색상
 const COLORS = [
-  '#397b59',
-  '#76ad8b',
-  '#a6c9ae',
-  '#d2ad75',
-  '#7f9dc1',
-  '#b29ac6',
-  '#db9797',
-  '#91b9bb',
+  '#ff6f9f',
+  '#ff9ebb',
+  '#c9a7f5',
+  '#ffd27a',
+  '#8fd3f4',
+  '#9ee6c3',
+  '#ffb38a',
+  '#f7a8e0',
 ];
 
 const pageStyle = {
   maxWidth: 1100,
   margin: '0 auto',
   padding: '32px 20px',
-  color: '#25352e',
+  color: '#4a3b4f',
 };
 
 const panelStyle = {
   background: '#ffffff',
   padding: 24,
-  borderRadius: 18,
-  border: '1px solid #e0eae3',
+  borderRadius: 26,
+  border: '1px solid #f8dde9',
 };
 
 const formatNumber = (value) =>
@@ -76,8 +76,8 @@ function WorkBarChart({ data }) {
 
           <div style={{
             height: 18,
-            background: '#e9f1eb',
-            borderRadius: 20,
+            background: '#fdebf3',
+            borderRadius: 26,
             overflow: 'hidden',
           }}>
             <div
@@ -86,8 +86,8 @@ function WorkBarChart({ data }) {
               style={{
                 width: `${(item.count / maxCount) * 100}%`,
                 height: '100%',
-                background: '#397b59',
-                borderRadius: 20,
+                background: '#ff6f9f',
+                borderRadius: 26,
               }}
             />
           </div>
@@ -117,7 +117,7 @@ function TypeDonutChart({ data, total }) {
   }, [data, total]);
 
   const gradient = useMemo(() => {
-    if (!total) return '#e9f1eb';
+    if (!total) return '#fdebf3';
 
     let current = 0;
 
@@ -170,7 +170,7 @@ function TypeDonutChart({ data, total }) {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-          <span style={{ fontSize: 13, color: '#64756b' }}>
+          <span style={{ fontSize: 13, color: '#8f7896' }}>
             전체 굿즈
           </span>
 
@@ -220,7 +220,7 @@ function TypeDonutChart({ data, total }) {
               </strong>
 
               <span style={{
-                color: '#64756b',
+                color: '#8f7896',
                 whiteSpace: 'nowrap',
               }}>
                 ({item.count}개)
@@ -307,15 +307,13 @@ export default function GoodsStatsPage() {
 
   return (
     <div style={pageStyle}>
-      <h1 style={{ marginBottom: 6 }}>
-        Goods COLLECT
-      </h1>
+      <span className="page-eyebrow">📊 Collection Report</span>
 
-      <h2 style={{ marginBottom: 8 }}>
-        컬렉션 통계
+      <h2 style={{ marginBottom: 8, fontSize: 28 }}>
+        나의 덕질 리포트 💌
       </h2>
 
-      <p style={{ color: '#64756b' }}>
+      <p style={{ color: '#8f7896' }}>
         내가 소장한 굿즈를 작품별·종류별로 살펴보세요.
       </p>
 
@@ -326,10 +324,10 @@ export default function GoodsStatsPage() {
         style={{
           padding: '10px 16px',
           marginBottom: 24,
-          background: '#397b59',
+          background: '#ff6f9f',
           color: '#ffffff',
           border: 'none',
-          borderRadius: 10,
+          borderRadius: 16,
           cursor: loading ? 'wait' : 'pointer',
           fontWeight: 600,
         }}
@@ -338,7 +336,7 @@ export default function GoodsStatsPage() {
       </button>
 
       {loading && (
-        <p>컬렉션 통계를 불러오는 중입니다...</p>
+        <p style={{ textAlign: 'center', padding: 40 }}><span className="float" style={{ fontSize: 36 }}>🐰</span><br />통계를 계산하는 중이에요...</p>
       )}
 
       {error && (
@@ -377,11 +375,11 @@ export default function GoodsStatsPage() {
             ].map((card) => (
               <div key={card.label} style={{
                 ...panelStyle,
-                background: '#edf5ef',
+                background: '#fff0f6',
               }}>
                 <p style={{
                   marginTop: 0,
-                  color: '#64756b',
+                  color: '#8f7896',
                   fontSize: 14,
                 }}>
                   {card.label}
@@ -403,7 +401,7 @@ export default function GoodsStatsPage() {
               textAlign: 'center',
               padding: 48,
             }}>
-              <h3>아직 등록된 굿즈가 없습니다.</h3>
+              <h3>🧸 아직 등록된 굿즈가 없어요.</h3>
               <p>굿즈를 등록하면 통계가 자동으로 표시됩니다.</p>
             </div>
           ) : (
@@ -418,7 +416,7 @@ export default function GoodsStatsPage() {
                 </h3>
 
                 <p style={{
-                  color: '#64756b',
+                  color: '#8f7896',
                   fontSize: 14,
                   marginBottom: 24,
                 }}>
@@ -435,7 +433,7 @@ export default function GoodsStatsPage() {
                 </h3>
 
                 <p style={{
-                  color: '#64756b',
+                  color: '#8f7896',
                   fontSize: 14,
                 }}>
                   내가 소장한 굿즈의 종류별 구성입니다.

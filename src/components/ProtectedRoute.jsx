@@ -32,7 +32,7 @@ function ProtectedRoute({ children, redirectTo = '/login' }) {
   if (loading) {
     return (
       <LoadingContainer>
-        <ClipLoader color="#667eea" size={50} />
+        <ClipLoader color="#ff7aa8" size={50} />
         <LoadingText>로그인 상태를 확인하는 중...</LoadingText>
       </LoadingContainer>
     );

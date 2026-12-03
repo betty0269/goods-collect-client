@@ -27,13 +27,13 @@ const Message = styled.p`
 const HomeLink = styled(Link)`
   display: inline-block;
   padding: 0.75rem 2rem;
-  background: #667eea;
+  background: #ff7aa8;
   color: white;
   border-radius: 8px;
   transition: background 0.3s;
   
   &:hover {
-    background: #5a67d8;
+    background: #f0578c;
   }
 `;
 

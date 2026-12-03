@@ -3,7 +3,6 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styled from '@emotion/styled';
 import {
-  FaBoxOpen,
   FaThLarge,
   FaPlus,
   FaChartPie,
@@ -15,9 +14,44 @@ import { useAuth } from '../contexts/AuthContext';
 
 // 헤더 전체
 const HeaderContainer = styled.header`
-  background: linear-gradient(135deg, #315d46 0%, #478367 100%);
-  color: #ffffff;
-  padding: 20px 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #ffd6e7 0%, #ffe9f2 45%, #e7dbff 100%);
+  color: #d6457a;
+  padding: 22px 24px 20px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  box-shadow: 0 6px 20px rgba(214, 69, 122, 0.15);
+
+  /* 반짝이 장식 */
+  &::before,
+  &::after {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.75;
+    pointer-events: none;
+    animation: twinkle 2.6s ease-in-out infinite;
+  }
+
+  &::before {
+    content: '✦';
+    top: 14px;
+    left: 8%;
+    color: #ff9ebb;
+  }
+
+  &::after {
+    content: '♡';
+    top: 18px;
+    right: 9%;
+    color: #b98cf0;
+    animation-delay: 1.2s;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50% { transform: scale(1.25); opacity: 1; }
+  }
 `;
 
 // 헤더 내부
@@ -27,16 +61,31 @@ const HeaderContent = styled.div`
 `;
 
 // 사이트 제목
-const Title = styled.h1`
-  margin: 0 0 20px;
+const Title = styled(Link)`
+  display: block;
+  margin: 0 0 4px;
   text-align: center;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-family: 'Jua', sans-serif;
+  font-size: 34px;
+  color: #d6457a;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #ffffff;
+
+  &:hover {
+    color: #d6457a;
+  }
 
   @media (max-width: 768px) {
-    font-size: 23px;
+    font-size: 27px;
   }
+`;
+
+// 부제목
+const Subtitle = styled.p`
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #a1708a;
 `;
 
 // 메뉴와 사용자 정보
@@ -44,8 +93,12 @@ const NavContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
 `;
 
 // 메뉴
@@ -54,6 +107,7 @@ const Nav = styled.nav`
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  justify-content: center;
 `;
 
 // 사용자 영역
@@ -62,28 +116,36 @@ const UserSection = styled.div`
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  justify-content: center;
 `;
 
-// 메뉴 링크
+// 메뉴 링크 (말랑한 알약 버튼)
 const NavLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 15px;
-  border-radius: 12px;
-  color: #ffffff;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid #ffffff;
+  color: #b0476f;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.2s;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
+    background: #ffffff;
+    color: #d6457a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(214, 69, 122, 0.18);
   }
 
   &.active {
-    background: rgba(255, 255, 255, 0.25);
+    background: #ff6f9f;
+    border-color: #ff6f9f;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(255, 111, 159, 0.35);
   }
 `;
 
@@ -92,10 +154,11 @@ const UserInfo = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 13px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
   font-size: 14px;
+  color: #86607a;
 `;
 
 // 사용자 프로필 이미지
@@ -104,24 +167,26 @@ const UserAvatar = styled.img`
   height: 26px;
   border-radius: 50%;
   object-fit: cover;
+  border: 2px solid #ffffff;
 `;
 
 // 로그아웃 버튼
 const LogoutButton = styled.button`
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 15px;
-  border: none;
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.45);
+  color: #a1708a;
+  border-radius: 999px;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
   cursor: pointer;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.25);
+  &:hover:not(:disabled) {
+    background: #ffffff;
+    color: #d6457a;
   }
 `;
 
@@ -154,15 +219,12 @@ function Header() {
     <HeaderContainer>
       <HeaderContent>
         {/* 사이트 제목 */}
-        <Title>
-          <FaBoxOpen
-            style={{
-              marginRight: 10,
-              verticalAlign: 'middle',
-            }}
-          />
-          Goods COLLECT
+        <Title to="/collection">
+          <span className="float" aria-hidden="true">🎀</span>{' '}
+          Goods COLLECT{' '}
+          <span className="float" aria-hidden="true" style={{ animationDelay: '0.6s' }}>🎀</span>
         </Title>
+        <Subtitle>좋아하는 굿즈를 차곡차곡 모아요 ♡</Subtitle>
 
         <NavContainer>
           {/* Goods COLLECT 메뉴 */}
@@ -202,7 +264,7 @@ function Header() {
           {/* 로그인 상태 표시 */}
           <UserSection>
             {loading ? (
-              <span>로그인 확인 중...</span>
+              <span>로그인 확인 중... 🐰</span>
             ) : isAuthenticated ? (
               <>
                 {/* 사용자 이름 */}
@@ -216,7 +278,7 @@ function Header() {
                     )}
 
                     <span>
-                      {user.name || user.email || '사용자'}님
+                      {user.name || user.email || '사용자'}님 💕
                     </span>
                   </UserInfo>
                 )}

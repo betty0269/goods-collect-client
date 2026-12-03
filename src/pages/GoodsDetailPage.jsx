@@ -30,9 +30,11 @@ const containerStyle = {
   maxWidth: 750,
   margin: '40px auto',
   padding: 30,
-  background: '#f1f8f3',
-  color: '#25352e',
-  borderRadius: 20,
+  background: 'rgba(255, 255, 255, 0.92)',
+  border: '2px solid #ffe3ef',
+  boxShadow: '0 8px 24px rgba(214, 69, 122, 0.12)',
+  color: '#4a3b4f',
+  borderRadius: 26,
   boxSizing: 'border-box',
 };
 
@@ -41,12 +43,12 @@ const inputStyle = {
   width: '100%',
   padding: 12,
   marginTop: 7,
-  border: '1px solid #c9d8ce',
-  borderRadius: 10,
+  border: '1px solid #f6c9dc',
+  borderRadius: 16,
   boxSizing: 'border-box',
   fontSize: 15,
   background: '#ffffff',
-  color: '#25352e',
+  color: '#4a3b4f',
 };
 
 const labelStyle = {
@@ -58,7 +60,7 @@ const labelStyle = {
 const buttonStyle = {
   padding: 14,
   border: 'none',
-  borderRadius: 12,
+  borderRadius: 16,
   fontSize: 15,
   fontWeight: 700,
   cursor: 'pointer',
@@ -478,7 +480,7 @@ export default function GoodsDetailPage() {
   if (loading) {
     return (
       <div style={containerStyle}>
-        <p>굿즈 정보를 불러오는 중입니다...</p>
+        <p style={{ textAlign: 'center', padding: 40 }}><span className="float" style={{ fontSize: 36 }}>🐰</span><br />굿즈를 꺼내오는 중이에요...</p>
       </div>
     );
   }
@@ -496,7 +498,7 @@ export default function GoodsDetailPage() {
           onClick={() => navigate('/collection')}
           style={{
             ...buttonStyle,
-            background: '#397b59',
+            background: '#ff6f9f',
             color: '#ffffff',
           }}
         >
@@ -508,10 +510,12 @@ export default function GoodsDetailPage() {
 
   return (
     <div style={containerStyle}>
-      <h1>Goods COLLECT</h1>
+      <span className="page-eyebrow">
+        {editing ? '✏️ Edit Goods' : '🔎 Goods Detail'}
+      </span>
 
-      <h2>
-        {editing ? '굿즈 정보 수정' : '굿즈 상세 정보'}
+      <h2 style={{ fontSize: 28 }}>
+        {editing ? '굿즈 정보 수정하기 ✏️' : '굿즈 상세 정보 🎀'}
       </h2>
 
       {/* 오류 안내 */}
@@ -523,7 +527,7 @@ export default function GoodsDetailPage() {
 
       {/* 작업 결과 안내 */}
       {notice && (
-        <p role="status" style={{ color: '#315d46' }}>
+        <p role="status" style={{ color: '#d6457a' }}>
           {notice}
         </p>
       )}
@@ -537,7 +541,7 @@ export default function GoodsDetailPage() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          background: '#dbe9df',
+          background: '#ffe3ef',
           borderRadius: 16,
           margin: '24px 0',
           boxSizing: 'border-box',
@@ -554,7 +558,7 @@ export default function GoodsDetailPage() {
               width: 'auto',
               height: 'auto',
               objectFit: 'contain',
-              borderRadius: 12,
+              borderRadius: 16,
             }}
           />
         ) : (
@@ -601,8 +605,8 @@ export default function GoodsDetailPage() {
                 style={{
                   ...buttonStyle,
                   marginBottom: 16,
-                  background: '#e5efe8',
-                  color: '#25352e',
+                  background: '#fbe5f0',
+                  color: '#4a3b4f',
                 }}
               >
                 새 사진 선택 취소
@@ -742,11 +746,11 @@ export default function GoodsDetailPage() {
               style={{
                 ...buttonStyle,
                 flex: 1,
-                background: '#397b59',
+                background: '#ff6f9f',
                 color: '#ffffff',
               }}
             >
-              {saving ? '저장 중...' : '수정 내용 저장'}
+              {saving ? '저장 중... 🐰' : '수정 내용 저장 ♡'}
             </button>
 
             <button
@@ -757,7 +761,7 @@ export default function GoodsDetailPage() {
                 ...buttonStyle,
                 flex: 1,
                 background: '#e5e7eb',
-                color: '#25352e',
+                color: '#4a3b4f',
               }}
             >
               취소
@@ -820,11 +824,11 @@ export default function GoodsDetailPage() {
               style={{
                 ...buttonStyle,
                 flex: 1,
-                background: '#397b59',
+                background: '#ff6f9f',
                 color: '#ffffff',
               }}
             >
-              수정하기
+              ✏️ 수정하기
             </button>
 
             <button
@@ -838,7 +842,7 @@ export default function GoodsDetailPage() {
                 color: '#ffffff',
               }}
             >
-              {deleting ? '삭제 중...' : '삭제하기'}
+              {deleting ? '삭제 중...' : '🗑️ 삭제하기'}
             </button>
           </div>
         </>
@@ -854,8 +858,8 @@ export default function GoodsDetailPage() {
           width: '100%',
           marginTop: 14,
           background: '#ffffff',
-          color: '#25352e',
-          border: '1px solid #c9d8ce',
+          color: '#4a3b4f',
+          border: '1px solid #f6c9dc',
         }}
       >
         내 컬렉션으로 돌아가기
