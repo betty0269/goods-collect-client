@@ -160,6 +160,9 @@ export default function CollectionPage() {
         workName,
         characterName,
         goodsType,
+        String(item.product_name || ""),
+        String(item.series_name || ""),
+        String(item.storage_location || ""),
       ].some((value) =>
         value.toLowerCase().includes(keyword)
       );
@@ -218,13 +221,13 @@ export default function CollectionPage() {
       <span className="page-eyebrow">✨ My Collection</span>
 
       <h2 style={{ marginBottom: 8, fontSize: 30 }}>
-        내 컬렉션 상자 🧺
+        내 컬렉션 상자💗
       </h2>
 
       <p style={{ color: '#8f7896' }}>
         지금까지 모은 굿즈{' '}
-        <strong style={{ color: '#d6457a' }}>{goods.length}개</strong>
-        {goods.length > 0 ? ' · 오늘도 덕질 화이팅! 💪' : ''}
+        <strong style={{ color: '#d6457a' }}>{goods.reduce((sum,g)=>sum+Number(g.quantity||1),0)}개</strong>
+        {goods.length > 0 ? ' · 굿즈를 모아봐요 💖 ' : ''}
       </p>
 
       {/* 검색 및 필터 영역 */}
@@ -529,7 +532,7 @@ export default function CollectionPage() {
               {/* 작품명 · 구매처 */}
               <div className="chip-row">
                 <span className="chip chip--lavender">
-                  📚 {item.work_name}
+                  📚 {item.work_name}<br/>{item.product_name || ""} {item.series_name || ""} · {item.quantity || 1}개
                 </span>
                 <span className="chip chip--mint">
                   🛍️ {item.purchase_place}

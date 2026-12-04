@@ -29,35 +29,3 @@ export const testConnection = async () => {
   }
 };
 
-export const testApiEndpoints = async () => {
-  const endpoints = [
-    '/api/restaurants',
-    '/api/auth/me'
-  ];
-  
-  const results = {};
-  
-  for (const endpoint of endpoints) {
-    try {
-      const response = await fetch(`${apiUrl}${endpoint}`, {
-        method: 'GET',
-        mode: 'cors',
-        credentials: 'omit',
-      });
-      
-      results[endpoint] = {
-        status: response.status,
-        ok: response.ok,
-        statusText: response.statusText
-      };
-      
-    } catch (error) {
-      results[endpoint] = {
-        error: error.message
-      };
-    }
-  }
-  
-  console.log('🔍 API Endpoints Test Results:', results);
-  return results;
-};

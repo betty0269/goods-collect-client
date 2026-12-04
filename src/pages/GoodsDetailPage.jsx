@@ -69,6 +69,11 @@ const buttonStyle = {
 // 기존 굿즈 정보를 수정 폼에 입력
 function createForm(item) {
   return {
+    product_name: item.product_name ?? '',
+    series_name: item.series_name ?? '',
+    quantity: item.quantity ?? 1,
+    memo: item.memo ?? '',
+    storage_location: item.storage_location ?? '',
     work_name: item.work_name,
     character_name: item.character_name,
     goods_type: item.goods_type,
@@ -328,6 +333,11 @@ export default function GoodsDetailPage() {
 
       // 수정할 정보
       const payload = {
+        product_name: form.product_name.trim(),
+        series_name: form.series_name.trim(),
+        quantity: Number(form.quantity),
+        memo: form.memo.trim(),
+        storage_location: form.storage_location.trim(),
         work_name: form.work_name.trim(),
         character_name: form.character_name.trim(),
         goods_type: form.goods_type,
@@ -574,6 +584,7 @@ export default function GoodsDetailPage() {
       {editing ? (
         // 굿즈 수정 화면
         <form onSubmit={handleSave}>
+          <div className="gc-planner gc-form" style={{padding:12}} ><label>상품명<input name="product_name" value={form.product_name} onChange={updateField} maxLength="300"/></label><label>시리즈명<input name="series_name" value={form.series_name} onChange={updateField} maxLength="300"/></label><label>수량<input name="quantity" value={form.quantity} onChange={updateField} type="number" min="1" max="10000" required/></label><label>메모<input name="memo" value={form.memo} onChange={updateField} maxLength="2000"/></label><label>보관 위치<input name="storage_location" value={form.storage_location} onChange={updateField} maxLength="300"/></label><p>구매 가격은 수량 전체의 총액으로 입력하세요.</p></div>
           <div
             style={{
               background: '#ffffff',
@@ -784,7 +795,7 @@ export default function GoodsDetailPage() {
             </h2>
 
             <p>
-              <strong>작품명:</strong> {goods.work_name}
+              <strong>작품명:</strong> {goods.work_name}<br/>상품명: {goods.product_name||"미등록"}<br/>시리즈: {goods.series_name||"미등록"}<br/>수량: {goods.quantity||1}개<br/>보관: {goods.storage_location||"미등록"}<br/>메모: {goods.memo||"없음"}
             </p>
 
             <p>

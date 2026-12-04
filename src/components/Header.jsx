@@ -33,21 +33,6 @@ const HeaderContainer = styled.header`
     animation: twinkle 2.6s ease-in-out infinite;
   }
 
-  &::before {
-    content: '✦';
-    top: 14px;
-    left: 8%;
-    color: #ff9ebb;
-  }
-
-  &::after {
-    content: '♡';
-    top: 18px;
-    right: 9%;
-    color: #b98cf0;
-    animation-delay: 1.2s;
-  }
-
   @keyframes twinkle {
     0%, 100% { transform: scale(1); opacity: 0.75; }
     50% { transform: scale(1.25); opacity: 1; }
@@ -259,6 +244,7 @@ function Header() {
                 컬렉션 통계
               </NavLink>
             )}
+            {isAuthenticated && [['wishlist','위시리스트'],['orders','주문 관리'],['budget','가계부'],['sets','수집 목표'],['calendar','캘린더']].map(([path,label]) => <NavLink key={path} to={`/${path}`} className={isActive(`/${path}`)}>{label}</NavLink>)}
           </Nav>
 
           {/* 로그인 상태 표시 */}

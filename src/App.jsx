@@ -26,6 +26,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 
 // Goods COLLECT 페이지
+import PlannerPage from './pages/PlannerPage';
 import CollectionPage from './pages/CollectionPage';
 import GoodsRegisterPage from './pages/GoodsRegisterPage';
 import GoodsDetailPage from './pages/GoodsDetailPage';
@@ -147,6 +148,7 @@ function App() {
                   }
                 />
 
+                {Object.entries({wishlist:'wish',orders:'order',budget:'budget',sets:'set',calendar:'event'}).map(([path,kind]) => <Route key={path} path={`/${path}`} element={<ProtectedRoute><PlannerPage key={kind} kind={kind}/></ProtectedRoute>}/>)}
                 {/* 존재하지 않는 페이지 */}
                 <Route
                   path="*"

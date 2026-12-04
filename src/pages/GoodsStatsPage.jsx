@@ -39,7 +39,7 @@ function countBy(items, key) {
     const name = String(item[key] || '미분류').trim();
     const label = name || '미분류';
 
-    counts.set(label, (counts.get(label) || 0) + 1);
+    counts.set(label, (counts.get(label) || 0) + Number(item.quantity||1));
   });
 
   return [...counts.entries()]
@@ -282,23 +282,17 @@ export default function GoodsStatsPage() {
 
   // 통계 자동 계산
   const stats = useMemo(() => {
-    const totalCount = goods.length;
-
-    const totalPrice = goods.reduce(
-      (sum, item) =>
-        sum + Number(item.purchase_price || 0),
-      0
-    );
+    const totalCount = goods.reduce((sum,g)=>sum+Number(g.quantity||1),0);
 
     const works = countBy(goods, 'work_name');
     const types = countBy(goods, 'goods_type');
+    const characters = countBy(goods.map(g=>({...g, character_label: `${g.work_name || '미분류'} · ${g.character_name || '미분류'}`})), 'character_label');
 
     return {
       totalCount,
-      totalPrice,
-      averagePrice: totalCount > 0
-        ? Math.round(totalPrice / totalCount)
-        : 0,
+      characterCount: characters.length,
+      typeCount: types.length,
+      characters,
       workCount: works.length,
       works,
       types,
@@ -314,7 +308,7 @@ export default function GoodsStatsPage() {
       </h2>
 
       <p style={{ color: '#8f7896' }}>
-        내가 소장한 굿즈를 작품별·종류별로 살펴보세요.
+        내가 소장한 굿즈를 작품별·캐릭터별·종류별로 살펴보세요. 구매 금액과 예산은 가계부에서 확인할 수 있어요.
       </p>
 
       <button
@@ -361,12 +355,12 @@ export default function GoodsStatsPage() {
                 value: `${formatNumber(stats.totalCount)}개`,
               },
               {
-                label: '총 구매금액',
-                value: `${formatNumber(stats.totalPrice)}원`,
+                label: '소장 캐릭터 수',
+                value: `${formatNumber(stats.characterCount)}명`,
               },
               {
-                label: '굿즈 평균 구매가격',
-                value: `${formatNumber(stats.averagePrice)}원`,
+                label: '소장 굿즈 종류',
+                value: `${formatNumber(stats.typeCount)}종`,
               },
               {
                 label: '소장 작품 수',
@@ -426,6 +420,7 @@ export default function GoodsStatsPage() {
                 <WorkBarChart data={stats.works} />
               </section>
 
+              <section style={panelStyle}><h3 style={{ marginTop: 0 }}>캐릭터별 소장 현황</h3><WorkBarChart data={stats.characters} /></section>
               {/* 굿즈 종류별 통계 */}
               <section style={panelStyle}>
                 <h3 style={{ marginTop: 0 }}>

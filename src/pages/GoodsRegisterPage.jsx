@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { GOODS_TYPES } from '../utils/goodsTypes';
 import { goodsAPI } from '../services/api';
 import { requireSupabase } from '../config/supabase';
 
@@ -13,6 +14,11 @@ const ALLOWED_TYPES = [
 ];
 
 const initialForm = {
+  product_name: '',
+  series_name: '',
+  quantity: 1,
+  memo: '',
+  storage_location: '',
   work_name: '',
   character_name: '',
   goods_type: '',
@@ -107,6 +113,11 @@ export default function GoodsRegisterPage() {
         throw new Error('로그인이 필요합니다.');
       }
 
+      if (form.product_name.trim()) {
+        const response = await goodsAPI.getGoods();
+        const duplicate = (response.data || []).some(g => ['product_name','series_name','work_name','character_name','goods_type'].every(k => String(g[k]||'').trim().toLowerCase() === String(form[k]||'').trim().toLowerCase()));
+        if (duplicate && !window.confirm('동일한 상품이 이미 등록되어 있습니다. 추가 등록할까요?')) return;
+      }
       // 사진을 선택했다면 Storage에 업로드
       if (imageFile) {
         const extensions = {
@@ -140,6 +151,11 @@ export default function GoodsRegisterPage() {
       }
 
       const payload = {
+        product_name: form.product_name.trim(),
+        series_name: form.series_name.trim(),
+        quantity: Number(form.quantity),
+        memo: form.memo.trim(),
+        storage_location: form.storage_location.trim(),
         work_name: form.work_name.trim(),
         character_name: form.character_name.trim(),
         goods_type: form.goods_type,
@@ -221,6 +237,7 @@ export default function GoodsRegisterPage() {
       </p>
 
       <form onSubmit={handleSubmit}>
+          <div className="gc-planner gc-form" style={{padding:12}} ><label>상품명<input name="product_name" value={form.product_name} onChange={updateField} maxLength="300"/></label><label>시리즈명<input name="series_name" value={form.series_name} onChange={updateField} maxLength="300"/></label><label>수량<input name="quantity" value={form.quantity} onChange={updateField} type="number" min="1" max="10000" required/></label><label>메모<input name="memo" value={form.memo} onChange={updateField} maxLength="2000"/></label><label>보관 위치<input name="storage_location" value={form.storage_location} onChange={updateField} maxLength="300"/></label><p>구매 가격은 수량 전체의 총액으로 입력하세요.</p></div>
         {/* 굿즈 사진 */}
         <label style={labelStyle}>
           굿즈 사진 (선택사항)
@@ -318,14 +335,7 @@ export default function GoodsRegisterPage() {
             style={fieldStyle}
           >
             <option value="">종류를 선택하세요</option>
-            <option value="캔뱃지">캔뱃지</option>
-            <option value="인형">인형</option>
-            <option value="키링">키링</option>
-            <option value="가챠">가챠</option>
-            <option value="포토카드">포토카드</option>
-            <option value="피규어">피규어</option>
-            <option value="아크릴 스탠드">아크릴 스탠드</option>
-            <option value="기타">기타</option>
+            {GOODS_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
           </select>
         </label>
 
