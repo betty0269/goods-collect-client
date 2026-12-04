@@ -25,7 +25,7 @@ const Form = styled.form`
   }
   button {
     justify-self: start;
-    background: #465ac3;
+    background: #d6457a;
     color: white;
     border: 0;
     padding: 0.75rem 1rem;

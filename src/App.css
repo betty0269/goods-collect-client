@@ -1,3 +1,24 @@
+/* 🎀 Goods COLLECT 귀여운 테마 */
+:root {
+  --pink-50: #fff6fa;
+  --pink-100: #fff0f6;
+  --pink-200: #ffe3ef;
+  --pink-300: #f6c9dc;
+  --pink-400: #ff9ebb;
+  --pink-500: #ff6f9f;
+  --pink-600: #d6457a;
+  --lavender: #b98cf0;
+  --lavender-soft: #efe4ff;
+  --mint-soft: #ddf7ec;
+  --butter-soft: #fff4cf;
+  --ink: #4a3b4f;
+  --ink-soft: #8f7896;
+  --font-cute: 'Jua', 'Gowun Dodum', sans-serif;
+  --font-body: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow-soft: 0 6px 18px rgba(214, 69, 122, 0.12);
+  --shadow-pop: 0 12px 28px rgba(214, 69, 122, 0.22);
+}
+
 /* 기본 스타일 초기화 */
 * {
   margin: 0;
@@ -6,9 +27,26 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  background: #f5f5f5;
-  color: #333;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: #fff8fb;
+  /* 물방울 무늬 배경 */
+  background-image:
+    radial-gradient(#ffd6e7 1.6px, transparent 1.6px),
+    radial-gradient(#e7dbff 1.6px, transparent 1.6px);
+  background-size: 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-cute);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+}
+
+::selection {
+  background: #ffd6e7;
 }
 
 /* 레이아웃 */
@@ -24,19 +62,36 @@ body {
   margin: 0 auto;
   padding: 2rem;
   width: 100%;
+  animation: pop-in 0.35s ease-out;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 1rem 0.5rem;
+  }
 }
 
 /* 기본 버튼 스타일 */
 button {
-  padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--pink-300);
   background: white;
+  color: var(--pink-600);
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 999px;
+  font-family: var(--font-cute);
+  font-size: 15px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-button:hover {
-  background: #f0f0f0;
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  filter: brightness(1.03);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
 }
 
 button:disabled {
@@ -46,11 +101,24 @@ button:disabled {
 
 /* 기본 폼 스타일 */
 input, select, textarea {
-  padding: 0.5rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--pink-300);
+  border-radius: 14px;
   width: 100%;
   margin-bottom: 1rem;
+  font-family: var(--font-body);
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pink-400) !important;
+  box-shadow: 0 0 0 4px rgba(255, 158, 187, 0.28);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #c9b3c8;
 }
 
 label {
@@ -59,13 +127,184 @@ label {
   font-weight: 600;
 }
 
+/* 링크 버튼처럼 보이는 요소가 살짝 튀어오르게 */
+.main-content a[href] {
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.main-content a[href]:hover {
+  filter: brightness(1.05);
+}
+
+/* 페이지 상단 작은 라벨 */
+.page-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: var(--lavender-soft);
+  color: #8a5cc7;
+  font-family: var(--font-cute);
+  font-size: 14px;
+}
+
+/* 굿즈 카드 */
+.goods-card {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid var(--pink-200);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goods-card:hover {
+  transform: translateY(-5px) rotate(-0.6deg);
+  box-shadow: var(--shadow-pop);
+}
+
+.goods-card:nth-of-type(even):hover {
+  transform: translateY(-5px) rotate(0.6deg);
+}
+
+.goods-card__thumb {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffe3ef 0%, #efe4ff 100%);
+}
+
+.goods-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.goods-card:hover .goods-card__thumb img {
+  transform: scale(1.05);
+}
+
+.goods-card__type {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pink-600);
+  font-family: var(--font-cute);
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(214, 69, 122, 0.15);
+}
+
+.goods-card__name {
+  margin: 12px 2px 6px;
+  font-size: 19px;
+}
+
+.goods-card__name a {
+  color: var(--ink);
+}
+
+.goods-card__name a:hover {
+  color: var(--pink-600);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 2px 10px;
+}
+
+.chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--pink-100);
+  color: #b0476f;
+}
+
+.chip--lavender {
+  background: var(--lavender-soft);
+  color: #8a5cc7;
+}
+
+.chip--mint {
+  background: var(--mint-soft);
+  color: #2f8a64;
+}
+
+.goods-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 2px;
+  border-top: 2px dashed var(--pink-200);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.goods-card__price {
+  font-family: var(--font-cute);
+  font-size: 17px;
+  color: var(--pink-600);
+}
+
+.goods-card__more {
+  display: block;
+  margin-top: 10px;
+  padding: 9px 0;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--pink-100);
+  color: var(--pink-600) !important;
+  font-family: var(--font-cute);
+}
+
+.goods-card__more:hover {
+  background: #ffd6e7;
+}
+
+/* 둥실둥실 애니메이션 */
+.float {
+  display: inline-block;
+  animation: float 2.4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* 푸터 */
 .footer {
-  background: #333;
-  color: white;
+  background: linear-gradient(90deg, #ffd6e7 0%, #e7dbff 100%);
+  color: var(--pink-600);
   text-align: center;
-  padding: 1rem;
+  padding: 1.1rem;
   margin-top: auto;
+  font-family: var(--font-cute);
+  font-size: 15px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
 }
 
 /* 로딩 */
@@ -76,7 +315,7 @@ label {
 
 /* 에러 */
 .error {
-  color: red;
+  color: #d6457a;
   padding: 1rem;
   text-align: center;
 }
@@ -94,8 +333,8 @@ label {
 .loading-spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #667eea;
+  border: 4px solid var(--pink-200);
+  border-top: 4px solid var(--pink-400);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;
@@ -115,36 +354,42 @@ label {
   padding: 3rem;
   text-align: center;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
   margin: 2rem auto;
   max-width: 500px;
 }
 
 .error-container h2 {
-  color: #ff4757;
+  color: var(--pink-600);
   margin-bottom: 1rem;
 }
 
 .error-container p {
-  color: #666;
+  color: var(--ink-soft);
   margin-bottom: 2rem;
 }
 
 .btn {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.2s;
 }
 
 .btn-primary {
-  background: #667eea;
+  background: var(--pink-500);
   color: white;
 }
 
 .btn-primary:hover {
-  background: #5a67d8;
+  background: var(--pink-600);
+}
+
+/* 토스트 알림도 귀엽게 */
+.Toastify__toast {
+  border-radius: 18px !important;
+  font-family: var(--font-body);
 }

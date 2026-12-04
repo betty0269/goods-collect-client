@@ -7,10 +7,10 @@ import { requireSupabase } from '../config/supabase';
 const inputStyle = {
   width: '100%',
   padding: '12px',
-  borderRadius: 12,
-  border: '1px solid #c9d8ce',
+  borderRadius: 16,
+  border: '1px solid #f6c9dc',
   background: '#ffffff',
-  color: '#25352e',
+  color: '#4a3b4f',
   boxSizing: 'border-box',
   fontSize: 14,
 };
@@ -20,7 +20,7 @@ const labelStyle = {
   marginBottom: 7,
   fontSize: 13,
   fontWeight: 600,
-  color: '#52695a',
+  color: '#86607a',
 };
 
 // 등록된 굿즈에서 중복 없는 선택지 생성
@@ -212,27 +212,29 @@ export default function CollectionPage() {
         maxWidth: 1100,
         margin: '0 auto',
         padding: '32px 20px',
-        color: '#25352e',
+        color: '#4a3b4f',
       }}
     >
-      <h1 style={{ marginBottom: 6 }}>
-        Goods COLLECT
-      </h1>
+      <span className="page-eyebrow">✨ My Collection</span>
 
-      <h2 style={{ marginBottom: 8 }}>
-        내 컬렉션
+      <h2 style={{ marginBottom: 8, fontSize: 30 }}>
+        내 컬렉션 상자 🧺
       </h2>
 
-      <p style={{ color: '#64756b' }}>
-        전체 굿즈 {goods.length}개
+      <p style={{ color: '#8f7896' }}>
+        지금까지 모은 굿즈{' '}
+        <strong style={{ color: '#d6457a' }}>{goods.length}개</strong>
+        {goods.length > 0 ? ' · 오늘도 덕질 화이팅! 💪' : ''}
       </p>
 
       {/* 검색 및 필터 영역 */}
       <div
         style={{
-          background: '#edf5ef',
+          background: 'rgba(255, 255, 255, 0.85)',
+          border: '2px solid #ffe3ef',
+          boxShadow: '0 6px 18px rgba(214, 69, 122, 0.1)',
           padding: 20,
-          borderRadius: 18,
+          borderRadius: 24,
           margin: '24px 0',
         }}
       >
@@ -242,7 +244,7 @@ export default function CollectionPage() {
             htmlFor="goods-search"
             style={labelStyle}
           >
-            굿즈 검색
+            🔍 굿즈 검색
           </label>
 
           <input
@@ -272,7 +274,7 @@ export default function CollectionPage() {
               htmlFor="work-filter"
               style={labelStyle}
             >
-              작품명
+              📚 작품명
             </label>
 
             <select
@@ -299,7 +301,7 @@ export default function CollectionPage() {
               htmlFor="character-filter"
               style={labelStyle}
             >
-              캐릭터명
+              🐣 캐릭터명
             </label>
 
             <select
@@ -329,7 +331,7 @@ export default function CollectionPage() {
               htmlFor="type-filter"
               style={labelStyle}
             >
-              굿즈 종류
+              🎁 굿즈 종류
             </label>
 
             <select
@@ -366,10 +368,10 @@ export default function CollectionPage() {
             role="status"
             style={{
               fontSize: 14,
-              color: '#52695a',
+              color: '#86607a',
             }}
           >
-            검색 결과: {filteredGoods.length}개
+            찾은 굿즈 {filteredGoods.length}개 ✨
           </span>
 
           <button
@@ -378,10 +380,10 @@ export default function CollectionPage() {
             disabled={!hasActiveFilters}
             style={{
               padding: '9px 14px',
-              border: '1px solid #c9d8ce',
-              borderRadius: 10,
+              border: '1px solid #f6c9dc',
+              borderRadius: 999,
               background: '#ffffff',
-              color: '#315d46',
+              color: '#d6457a',
               cursor: hasActiveFilters
                 ? 'pointer'
                 : 'not-allowed',
@@ -389,14 +391,18 @@ export default function CollectionPage() {
               fontWeight: 600,
             }}
           >
-            필터 초기화
+            ↺ 필터 초기화
           </button>
         </div>
       </div>
 
       {/* 로딩 안내 */}
       {loading && (
-        <p>컬렉션을 불러오는 중입니다...</p>
+        <p style={{ textAlign: 'center', padding: 40, color: '#8f7896' }}>
+          <span className="float" style={{ fontSize: 36 }}>🐰</span>
+          <br />
+          컬렉션 상자를 여는 중이에요...
+        </p>
       )}
 
       {/* 오류 안내 */}
@@ -412,10 +418,12 @@ export default function CollectionPage() {
           style={{
             padding: 48,
             textAlign: 'center',
-            background: '#edf5ef',
-            borderRadius: 20,
+            background: 'rgba(255, 255, 255, 0.85)',
+            border: '2px dashed #f6c9dc',
+            borderRadius: 28,
           }}
         >
+          <div className="float" style={{ fontSize: 56, marginBottom: 8 }}>🧸</div>
           <h3>아직 등록한 굿즈가 없어요.</h3>
 
           <p>
@@ -427,14 +435,16 @@ export default function CollectionPage() {
             style={{
               display: 'inline-block',
               marginTop: 10,
-              padding: '12px 18px',
-              background: '#397b59',
+              padding: '12px 22px',
+              background: '#ff6f9f',
               color: '#ffffff',
-              borderRadius: 10,
+              borderRadius: 999,
               textDecoration: 'none',
+              fontFamily: "'Jua', sans-serif",
+              boxShadow: '0 6px 14px rgba(255, 111, 159, 0.35)',
             }}
           >
-            굿즈 등록하기
+            + 첫 굿즈 등록하기
           </Link>
         </div>
       )}
@@ -448,11 +458,14 @@ export default function CollectionPage() {
             style={{
               padding: 30,
               textAlign: 'center',
-              background: '#edf5ef',
-              borderRadius: 16,
+              background: 'rgba(255, 255, 255, 0.85)',
+              border: '2px dashed #f6c9dc',
+              borderRadius: 24,
             }}
           >
-            <p>조건에 맞는 굿즈가 없습니다.</p>
+            <p style={{ marginBottom: 12 }}>
+              🥲 조건에 맞는 굿즈가 없어요.
+            </p>
 
             <button
               type="button"
@@ -460,8 +473,8 @@ export default function CollectionPage() {
               style={{
                 padding: '10px 16px',
                 border: 'none',
-                borderRadius: 10,
-                background: '#397b59',
+                borderRadius: 999,
+                background: '#ff6f9f',
                 color: '#ffffff',
                 cursor: 'pointer',
               }}
@@ -482,75 +495,62 @@ export default function CollectionPage() {
           }}
         >
           {filteredGoods.map((item) => (
-            <article
-              key={item.id}
-              style={{
-                padding: 18,
-                borderRadius: 18,
-                background: '#edf5ef',
-                boxShadow: '0 2px 10px #0000000d',
-              }}
-            >
+            <article key={item.id} className="goods-card">
               {/* 굿즈 이미지 */}
-              <div
-                style={{
-                  height: 180,
-                  display: 'grid',
-                  placeItems: 'center',
-                  background: '#dbe9df',
-                  borderRadius: 12,
-                  overflow: 'hidden',
-                }}
-              >
+              <div className="goods-card__thumb">
                 {imageUrls[item.id] ? (
                   <img
                     src={imageUrls[item.id]}
                     alt={`${item.character_name} 굿즈 사진`}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'contain',
-                    }}
                   />
                 ) : (
                   <span
+                    role="img"
                     aria-label="등록된 사진 없음"
-                    style={{ fontSize: 48 }}
+                    style={{ fontSize: 52 }}
                   >
-                    📦
+                    🎁
                   </span>
                 )}
               </div>
 
-              {/* 굿즈 상세 보기 */}
-              <h3 style={{ marginTop: 14 }}>
-                <Link
-                  to={`/goods/${item.id}`}
-                  style={{
-                    color: '#315d46',
-                    textDecoration: 'underline',
-                    textUnderlineOffset: 4,
-                  }}
-                >
-                  {item.goods_type} 상세 보기
+              {/* 굿즈 종류 뱃지 */}
+              <span className="goods-card__type">
+                {item.goods_type}
+              </span>
+
+              {/* 캐릭터 이름 */}
+              <h3 className="goods-card__name">
+                <Link to={`/goods/${item.id}`}>
+                  {item.character_name}
                 </Link>
               </h3>
 
-              {/* 굿즈 정보 */}
-              <p>
-                {item.work_name} | {item.character_name}
-              </p>
+              {/* 작품명 · 구매처 */}
+              <div className="chip-row">
+                <span className="chip chip--lavender">
+                  📚 {item.work_name}
+                </span>
+                <span className="chip chip--mint">
+                  🛍️ {item.purchase_place}
+                </span>
+              </div>
 
-              <p>구매처: {item.purchase_place}</p>
+              {/* 가격 · 구매일 */}
+              <div className="goods-card__meta">
+                <span className="goods-card__price">
+                  {Number(item.purchase_price).toLocaleString()}원
+                </span>
+                <span>📅 {item.purchase_date}</span>
+              </div>
 
-              <p>
-                가격:{' '}
-                {Number(item.purchase_price).toLocaleString()}원
-              </p>
-
-              <small>
-                구매일: {item.purchase_date}
-              </small>
+              <Link
+                to={`/goods/${item.id}`}
+                className="goods-card__more"
+                aria-label={`${item.character_name} ${item.goods_type} 상세 보기`}
+              >
+                자세히 보기 ♡
+              </Link>
             </article>
           ))}
         </div>

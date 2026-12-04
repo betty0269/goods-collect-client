@@ -184,11 +184,11 @@ export default function GoodsRegisterPage() {
     width: '100%',
     padding: 12,
     marginTop: 8,
-    border: '1px solid #c9d8ce',
-    borderRadius: 10,
+    border: '1px solid #f6c9dc',
+    borderRadius: 16,
     boxSizing: 'border-box',
     background: '#ffffff',
-    color: '#25352e',
+    color: '#4a3b4f',
     fontSize: 15,
   };
 
@@ -203,16 +203,18 @@ export default function GoodsRegisterPage() {
       maxWidth: 650,
       margin: '40px auto',
       padding: 30,
-      background: '#f1f8f3',
-      borderRadius: 20,
-      color: '#25352e',
+      background: 'rgba(255, 255, 255, 0.92)',
+      border: '2px solid #ffe3ef',
+      boxShadow: '0 8px 24px rgba(214, 69, 122, 0.12)',
+      borderRadius: 26,
+      color: '#4a3b4f',
       boxSizing: 'border-box',
     }}>
-      <h1>Goods COLLECT</h1>
-      <h2>굿즈 등록하기</h2>
+      <span className="page-eyebrow">✨ New Goods</span>
+      <h2 style={{ fontSize: 28 }}>새 굿즈 등록하기 🛍️</h2>
 
       <p style={{
-        color: '#64756b',
+        color: '#8f7896',
         marginBottom: 30,
       }}>
         소장하고 있는 굿즈를 사진과 함께 등록해 보세요.
@@ -232,7 +234,7 @@ export default function GoodsRegisterPage() {
           <small style={{
             display: 'block',
             marginTop: 6,
-            color: '#64756b',
+            color: '#8f7896',
           }}>
             JPG, PNG, WEBP / 최대 5MB
           </small>
@@ -263,8 +265,8 @@ export default function GoodsRegisterPage() {
                 style={{
                   marginTop: 10,
                   padding: '8px 14px',
-                  borderRadius: 8,
-                  border: '1px solid #c9d8ce',
+                  borderRadius: 16,
+                  border: '1px solid #f6c9dc',
                   background: '#ffffff',
                   cursor: 'pointer',
                 }}
@@ -388,16 +390,16 @@ export default function GoodsRegisterPage() {
           style={{
             width: '100%',
             padding: 15,
-            background: '#397b59',
+            background: '#ff6f9f',
             color: '#ffffff',
             border: 'none',
-            borderRadius: 12,
+            borderRadius: 16,
             fontSize: 16,
             fontWeight: 700,
             cursor: saving ? 'wait' : 'pointer',
           }}
         >
-          {saving ? '등록 중...' : '굿즈 등록하기'}
+          {saving ? '상자에 담는 중... 🐰' : '컬렉션에 담기 ♡'}
         </button>
 
         {/* 목록으로 돌아가기 */}
@@ -410,9 +412,9 @@ export default function GoodsRegisterPage() {
             padding: 13,
             marginTop: 12,
             background: '#ffffff',
-            color: '#25352e',
-            border: '1px solid #c9d8ce',
-            borderRadius: 12,
+            color: '#4a3b4f',
+            border: '1px solid #f6c9dc',
+            borderRadius: 16,
             fontSize: 15,
             cursor: 'pointer',
           }}

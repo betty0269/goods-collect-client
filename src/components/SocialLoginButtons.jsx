@@ -35,7 +35,7 @@ const Button = styled.button`
     cursor: not-allowed;
   }
   &:focus-visible {
-    outline: 3px solid #667eea;
+    outline: 3px solid #ff7aa8;
     outline-offset: 3px;
   }
 `;
@@ -48,7 +48,7 @@ const Message = styled.p`
 const RetryButton = styled.button`
   background: none;
   border: 0;
-  color: #465ac3;
+  color: #d6457a;
   text-decoration: underline;
   cursor: pointer;
   font: inherit;

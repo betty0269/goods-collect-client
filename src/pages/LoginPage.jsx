@@ -55,7 +55,7 @@ const Input = styled.input`
   
   &:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #ff7aa8;
   }
   
   &.error {
@@ -87,7 +87,7 @@ const ErrorMessage = styled.span`
 const SubmitButton = styled.button`
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff7aa8 0%, #b98cf0 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -113,7 +113,7 @@ const LinkText = styled.div`
   color: #666;
   
   a {
-    color: #667eea;
+    color: #ff7aa8;
     text-decoration: none;
     
     &:hover {
